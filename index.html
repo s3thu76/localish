@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roamstamps · Your neighborhood passport</title>
+<meta name="description" content="How much of your city have you seen? Stamp a neighborhood, discover your explorer style, and choose a place to try next.">
+<meta property="og:title" content="Roamstamps · How much of your city have you seen?">
+<meta property="og:description" content="Build a neighborhood passport. Stamp the places you know, see your patterns and discover a new part of the city.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Roamstamps">
+<meta property="og:url" content="https://s3thu76.github.io/roamstamps/">
+<meta property="og:image" content="https://s3thu76.github.io/roamstamps/neighborhoods.png">
+<meta property="og:image:alt" content="An illustrated map of New York City with the question How much of your city have you seen?">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://s3thu76.github.io/roamstamps/">
+<meta name="theme-color" content="#fbfaf5"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23ea5336' x='2' y='2' width='36' height='36' rx='10'/%3E%3Cpath fill='white' d='m30 9-6 15-14 7 6-15z'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23ea5336'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+<button id="brand" aria-label="Roamstamps home"><svg viewBox="0 0 48 48" fill="none" width="42" height="42" aria-hidden="true"><g transform="rotate(-12 24 24)"><rect x="4" y="3" width="39" height="42" rx="6" fill="#e94d32"/><rect x="8" y="7" width="31" height="34" rx="3.5" stroke="#fff7dd" stroke-width="1.6" stroke-dasharray="2 2"/><g stroke="#fff7dd" stroke-width="1.8"><circle cx="23.5" cy="23" r="11"/><ellipse cx="23.5" cy="23" rx="5.3" ry="11"/><path d="M12.5 23h22M15 16.7q9 4 17 0M15 29q9-4 17 0"/></g></g></svg>Roamstamps</button>
+<nav aria-label="Main">
+<button data-view="map" aria-current="page"><i data-i="map"></i>Map</button>
+<button data-view="passport"><i data-i="book"></i>Passport</button>
+<button data-view="insights"><i data-i="chart"></i>Insights</button>
+</nav>
+<div class="topend"><button id="share" class="primary"><i data-i="share"></i>Share<span> card</span></button><button id="options" class="round" aria-label="Settings and help"><i data-i="more"></i></button></div>
+</header>
+<main id="mapView">
+<div id="stage">
+<div id="world" aria-label="Interactive neighborhood map. You can also stamp any area from the list."></div>
+<div id="decor" aria-hidden="true"></div>
+<button id="geo" aria-label="Use my location" class="floating"><i data-i="locate"></i><span>Use my location</span></button>
+<div id="zoom" class="floating">
+<button id="plus" aria-label="Zoom in"><i data-i="plus"></i></button><button id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><button id="fit" aria-label="Fit entire map"><i data-i="fit"></i></button>
+</div>
+<button id="hint" class="floating"><i data-i="stamp"></i><span>Tap a neighborhood to stamp it</span></button>
+<div id="source"></div><div id="tooltip" hidden></div>
+</div>
+<aside id="rail">
+<div class="mail"></div>
+<div id="cityhead">
+<button id="city" aria-label="Change city"></button><div id="ink"></div>
+<div class="progress"><div id="counts"></div><div class="track"><span id="fill"></span></div></div>
+</div>
+<div id="finder">
+<label class="search"><i data-i="search"></i><input id="search" type="search" aria-label="Search this map" placeholder="Search neighborhoods" autocomplete="off" maxlength="90"></label>
+<div class="filters"><div id="statusbar"><button data-filter="all" aria-pressed="true">All</button><button data-filter="visited">Stamped</button><button data-filter="todo">To go</button></div><button id="filter" aria-label="Filter by region"><i data-i="sliders"></i></button></div>
+<div id="regionchip"></div></div>
+<div id="list"></div>
+</aside>
+<div id="detail" hidden></div>
+</main>
+<main id="paperView" hidden><div id="paper"></div></main>
+<dialog id="dlg" aria-labelledby="modTitle"><div id="modal"></div></dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<input type="file" id="import" accept="application/json,.json" hidden>
+<noscript>Open this page in a browser with JavaScript enabled to use the map.</noscript>
+<script src="./data/atlas-1.js"></script>
+<script src="./data/atlas-2.js"></script>
+<script src="./data/atlas-3.js"></script>
+<script src="./data/atlas-4.js"></script>
+<script src="./data/places-1.js"></script>
+<script src="./data/places-2.js"></script>
+<script src="./data/places-3.js"></script>
+<script src="./data/places-4.js"></script>
+<script src="./app.js"></script></body></html>
