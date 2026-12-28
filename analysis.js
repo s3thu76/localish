@@ -100,8 +100,8 @@ function suggest(a){
   const priorityPoints=(priority.get(more)||0)+(fresh?1.8:0)+(tag&&preferred&&!tag.includes(preferred)?1:0);
   const strength=z.counts?Math.log10(z.counts.slice(0,6).reduce((s,b)=>s+b,0)+1):0;
   const score=(a.n?priorityPoints+(ratios[z.g]===0?2.7:0)-ratios[z.g]*2:0)+(tag?1:0)+strength*.45-Math.log(1+nearest)*1.3;
-  const area=city.g[z.g];
-  const ideas={f:'Try a new spot for food or coffee.',s:'Explore the local shops.',g:'Take a break outdoors.',p:'See more of daily life in '+(area==='The Bronx'?'the Bronx':area)+'.',c:'Explore the local arts and culture.',w:'Head for the waterfront.',n:'See where the city goes out at night.'};
+  const area=city.g[z.g]==='The Bronx'?'the Bronx':city.g[z.g];
+  const ideas={f:'Try a new spot for food or coffee.',s:'Explore the local shops.',g:'Take a break outdoors.',p:'See more of daily life in '+area+'.',c:'Explore the local arts and culture.',w:'Head for the waterfront.',n:'See where the city goes out at night.'};
   let comment=a.n&&ideas[more||fresh]?ideas[more||fresh]:!a.n?'Start in '+area+'.':!ratios[z.g]? 'Explore a new part of '+area+'.':'A new place to explore in '+area+'.';
   const j=profileKeys.indexOf(category),num=z.counts?.[j];
   if(city.guide&&j>=0&&j<6&&num>=3)comment+=' About '+num+' '+themesIndex[category][3]+' mapped here.';
@@ -111,7 +111,11 @@ function suggest(a){
 }
 function dayPlan(pool,seed=0){
  if(!pool.length)return [];
- const start=pool[seed%pool.length],plan=[start],used=new Set([start.category]);
+ // Prefer a morning-friendly activity if the map has enough information.
+ const fresh=pool.length===areas.length;
+ const morning=p=>p.score+(['n','o'].includes(p.category)?-4:fresh&&['g','c','w'].includes(p.category)?1.35:0);
+ const ordered=[...pool].sort((a,b)=>morning(b)-morning(a));
+ const start=ordered[seed%ordered.length],plan=[start],used=new Set([start.category]);
  // Favor a lunch stop and a different afternoon activity within the same cluster.
  const limit=city.mode?12:Math.max(5,Math.min(14,city.o[2]*111*.22));
  while(plan.length<3){
@@ -134,9 +138,15 @@ function dayPlan(pool,seed=0){
      if(food>=4)return {...p,period:'Lunch',comment:'Look for lunch here. About '+food+' places to eat are mapped in this area.'};
      if(topic(p.z).includes('f'))return {...p,period:'Lunch',comment:'Explore a neighborhood known for food and coffee.'};
    }
+   const area=city.g[p.z.g]==='The Bronx'?'the Bronx':city.g[p.z.g];
+   const ideas={g:'Take a break outdoors.',c:'Explore the local arts and culture.',f:'Stop for coffee or a bite to eat.',w:'Take a walk by the water.',s:'Browse the local shops.',p:'Get a feel for everyday life here.'};
    let comment=p.comment;
-   if(i&&plan.slice(0,i).some(q=>q.category===p.category)){
-     comment=(i===1?'Continue into ':'End the day in ')+p.z.name+' for another stamp in '+city.g[p.z.g]+'.';
+   if(i||!ideas[p.category]){
+     const intro=i===2?'Finish in ':i===1?'Continue in ':'Begin in ';
+     comment=ideas[p.category]||intro+area+'.';
+     const j=profileKeys.indexOf(p.category),n=j>=0&&j<6?p.z.counts?.[j]:null;
+     if(n>=3&&!['n','o'].includes(p.category))comment+=' About '+n+' '+themesIndex[p.category][3]+' mapped here.';
+     if(p.category==='n'&&i===2)comment+=' This area is known for nightlife.';
    }
    return {...p,period:['Morning','Midday','Afternoon'][i],comment}
  })
