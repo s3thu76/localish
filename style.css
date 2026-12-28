@@ -257,8 +257,8 @@ nav button{width:33%;font-size:.82rem;flex-direction:column;gap:2px}nav button[a
 .friendTitle small{display:block}
 .peerMap{background:var(--sea);border-radius:16px;overflow:hidden}
 .sharedSVG{width:100%;height:clamp(140px,24dvh,255px)}
-.sharedSVG path{cursor:pointer}
-.sharedSVG path:hover{stroke:#1c384e;stroke-width:4}
+.sharedSVG path,.sharedSVG circle{cursor:pointer}
+.sharedSVG path:hover,.sharedSVG circle:hover{stroke:#1c384e;stroke-width:4}
 .peerFilters button,.switcher button{font-size:.9rem;border-radius:10px;padding:7px 8px;min-height:42px;border:1px solid var(--line)}
 .peerFilters button[aria-pressed="true"]{border-color:var(--ink);background:#edf1ea}
 .peerList{max-height:178px;overflow:auto;}
@@ -295,3 +295,10 @@ nav button{width:33%;font-size:.82rem;flex-direction:column;gap:2px}nav button[a
  #source.osm{font-size:.64rem}
 }
 
+.peerFilters i{box-shadow:0 0 0 1px #17394b33}
+.peerList .ico,.routeItem .ico{transform:rotate(-90deg)}
+.peerMap{border:1px solid #bbcfd5}
+@media(min-width:941px) and (min-height:810px) and (max-aspect-ratio:17/10){
+ #layers{right:var(--gutter);top:calc(var(--gutter) + 55px)}
+ .compass{top:max(18%,138px)}
+}

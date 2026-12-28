@@ -5,7 +5,7 @@ const profileKeys=['s','f','n','c','o','p','g'];
 const themesIndex={
  s:['Shopping','The Window Shopper','#b43668','shops'], f:['Food & coffee','The Second Dinner','#c65c20','places to eat'],
  n:['Nightlife','The Last Train Home','#7852a6','nightlife spots'],c:['Culture','The Gallery Hopper','#326698','cultural venues'],
- o:['Offices','The Office Escapee','#386888','offices'],p:['Everyday life','The Honorary Local','#55766a','everyday places'],
+ o:['Offices','The Office Escapee','#386888','offices'],p:['Everyday life','The Honorary Local','#55766a','everyday services'],
  g:['Parks','The Bench Collector','#087561','parks'], w:['Waterfront','The Waterfront Wanderer','#25769a','waterfront spots'],x:['Other','The Curious Wanderer','#6b637c','other places']
 };
 const personalTypes={s:'The Treasure Hunter',f:'The Food Scout',n:'The Night Owl',c:'The Culture Seeker',p:'The Local',g:'The Trail Seeker',w:'The Waterfront Wanderer',x:'The Curious Wanderer'};
@@ -100,27 +100,44 @@ function suggest(a){
   const priorityPoints=(priority.get(more)||0)+(fresh?1.8:0)+(tag&&preferred&&!tag.includes(preferred)?1:0);
   const strength=z.counts?Math.log10(z.counts.slice(0,6).reduce((s,b)=>s+b,0)+1):0;
   const score=(a.n?priorityPoints+(ratios[z.g]===0?2.7:0)-ratios[z.g]*2:0)+(tag?1:0)+strength*.45-Math.log(1+nearest)*1.3;
-  const area=city.g[z.g];let comment=!a.n?'Start in '+area+'.':more?'Your map is light on '+headingFor(more).toLowerCase()+'.':!ratios[z.g]?'Your first stop in '+area+'.':fresh?'Add a new theme with '+headingFor(fresh).toLowerCase()+'.':'One of the places you’ve missed in '+area+'.';
+  const area=city.g[z.g];
+  const ideas={f:'Try a new spot for food or coffee.',s:'Explore the local shops.',g:'Take a break outdoors.',p:'See more of daily life in '+(area==='The Bronx'?'the Bronx':area)+'.',c:'Explore the local arts and culture.',w:'Head for the waterfront.',n:'See where the city goes out at night.'};
+  let comment=a.n&&ideas[more||fresh]?ideas[more||fresh]:!a.n?'Start in '+area+'.':!ratios[z.g]? 'Explore a new part of '+area+'.':'A new place to explore in '+area+'.';
   const j=profileKeys.indexOf(category),num=z.counts?.[j];
   if(city.guide&&j>=0&&j<6&&num>=3)comment+=' About '+num+' '+themesIndex[category][3]+' mapped here.';
-  else if(tag&&!more&&!fresh)comment+=' Look for '+headingFor(category).toLowerCase()+'.';
+  else if(tag&&!more&&!fresh&&ideas[category])comment+=' '+ideas[category];
   return {z,score,comment,category}
  }).sort((a,b)=>b.score-a.score||a.z.i-b.z.i);
 }
 function dayPlan(pool,seed=0){
  if(!pool.length)return [];
  const start=pool[seed%pool.length],plan=[start],used=new Set([start.category]);
- // Select nearby alternatives with a small preference for variety. Return a shorter
- // itinerary when there isn't a sensible cluster of unvisited places.
+ // Favor a lunch stop and a different afternoon activity within the same cluster.
  const limit=city.mode?12:Math.max(5,Math.min(14,city.o[2]*111*.22));
  while(plan.length<3){
-   const last=plan[plan.length-1].z;
+   const last=plan[plan.length-1].z,lunch=plan.length===1;
    const options=pool.filter(p=>!plan.includes(p)).map(p=>{
-     const km=entryDistance(last,p.z);
-     return {p,km,value:p.score*.42+(p.category&&!used.has(p.category)?1.6:0)-km*.9}
+     const km=entryDistance(last,p.z),food=p.z.counts?.[1]||0,tags=topic(p.z);
+     const meal=(tags.includes('f')?2:0)+(food>=4?Math.min(4,Math.log10(1+food)*1.8):0);
+     const breakTime=/[gcw]/.test(tags)?3.5:tags.includes('s')?1.8:0;
+     const variety=p.category&&!used.has(p.category)?2.8:0;
+     const crossRegion=last.g===p.z.g?0:plan.some(q=>q.z.g===p.z.g)?3.2:1.3;
+     const value=p.score*.28+variety+(lunch?meal:breakTime)-km*1.15-Math.max(0,km-3)*1.3-crossRegion;
+     return {p,km,value}
    }).filter(o=>o.km<=limit).sort((a,b)=>b.value-a.value);
    if(!options.length)break;
    const pick=options[0].p;used.add(pick.category);plan.push(pick)
  }
- return plan
+ return plan.map((p,i)=>{
+   if(i===1){
+     const food=p.z.counts?.[1]||0;
+     if(food>=4)return {...p,period:'Lunch',comment:'Look for lunch here. About '+food+' places to eat are mapped in this area.'};
+     if(topic(p.z).includes('f'))return {...p,period:'Lunch',comment:'Explore a neighborhood known for food and coffee.'};
+   }
+   let comment=p.comment;
+   if(i&&plan.slice(0,i).some(q=>q.category===p.category)){
+     comment=(i===1?'Continue into ':'End the day in ')+p.z.name+' for another stamp in '+city.g[p.z.g]+'.';
+   }
+   return {...p,period:['Morning','Midday','Afternoon'][i],comment}
+ })
 }

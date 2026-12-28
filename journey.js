@@ -100,7 +100,7 @@ function showDay(seed=0){
  const coords=plan.map(p=>unproject(city,p.z.x,p.z.y).reverse().map(n=>n.toFixed(5)).join(','));
  const to=coords.length===1?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(coords[0]):'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(coords[0])+'&destination='+encodeURIComponent(coords[coords.length-1])+(coords.length===3?'&waypoints='+encodeURIComponent(coords[1]):'');
  dialog('A day in '+city.n,`<div class="stack"><p>${a.n?'Start with a part of the city you’ve missed. Each stop is still unstamped.':'Here’s a starting route. Add stamps to personalize your next outing.'}</p>
- <div class="route">${plan.map(({z,comment},i)=>`<button class="routeItem" data-stop="${z.i}"><span class="routeNum">${i+1}</span><span class="txt"><small>${['Morning','Lunch','Afternoon'][i]}${i?' · '+entryDistance(plan[i-1].z,z).toFixed(1)+' km from last stop':''}</small><b>${esc(z.name)}</b><span>${esc(comment)}</span></span>${icon('chevron')}</button>`).join('')}</div>
+ <div class="route">${plan.map(({z,comment,period},i)=>`<button class="routeItem" data-stop="${z.i}"><span class="routeNum">${i+1}</span><span class="txt"><small>${period}${i?' · '+entryDistance(plan[i-1].z,z).toFixed(1)+' km from last stop':''}</small><b>${esc(z.name)}</b><span>${esc(comment)}</span></span>${icon('chevron')}</button>`).join('')}</div>
  <small>Straight-line distances between approximate centers. Check routes and access before visiting. Opening Maps shares these stops with Google.</small>
  <a class="primary" target="_blank" rel="noopener noreferrer" href="${esc(to)}">${icon('map')}Open in Google Maps</a>
  ${pool.length>1?'<button class="secondary" id="changePlan">Try a different start</button>':''}</div>`);

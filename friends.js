@@ -54,7 +54,7 @@ function friendPanel(active=0){
  const list=areaList(c),mine=getVisits(id);
  const shared=Object.fromEntries(list.filter(z=>group.has(z.i)).map(z=>[z.name,{why:''}]));
  const peer=tripMetrics(id,c,list,shared),local=tripMetrics(id,c,list,mine);
- const groups=[[],[],[],[]],colors=['#cedcda','#13776b','#d44a2d','#4066a4'],names=['All marked','In common','Only them','Only you'];
+ const groups=[[],[],[],[]],colors=['#f1eedb','#097460','#df442b','#365cb3'],names=['All marked','In common','Only them','Only you'];
  list.forEach(z=>{
   z.status=group.has(z.i)?(own(mine,z.name)?1:2):(own(mine,z.name)?3:0);
   if(z.status){groups[z.status].push(z);groups[0].push(z)}
@@ -62,15 +62,18 @@ function friendPanel(active=0){
  const common=groups[1].length, union=groups[0].length;
  const rows=groups[active];
  const different=atlas[id]!==c;
- const map=`<svg viewBox="0 0 1000 1000" role="img" aria-label="${esc(c.n)} map, ${esc(names[active])}" class="sharedSVG">${list.map(z=>`<path data-farea="${z.i}" d="${z.path}" fill="${colors[active&&active!==z.status?0:z.status]}" stroke="white" stroke-width="1.5" fill-rule="evenodd"><title>${esc(z.name)}</title></path>`).join('')}</svg>`;
+ const x=Math.min(...list.map(z=>z.bb[0]))-24,y=Math.min(...list.map(z=>z.bb[1]))-24;
+ const width=Math.max(...list.map(z=>z.bb[2]))-x+24,height=Math.max(...list.map(z=>z.bb[3]))-y+24;
+ const dots=rows.length>64?'':rows.map(z=>`<circle cx="${z.x}" cy="${z.y}" r="${rows.length<15?13:8}" fill="${colors[z.status]}" stroke="#fffdf6" stroke-width="4" data-farea="${z.i}"><title>${esc(z.name)}</title></circle>`).join('');
+ const map=`<svg viewBox="${x} ${y} ${width} ${height}" role="img" aria-label="${esc(c.n)} map, ${esc(names[active])}" class="sharedSVG">${list.map(z=>`<path data-farea="${z.i}" d="${z.path}" fill="${colors[active&&active!==z.status?0:z.status]}" stroke="${z.status?'#fffdf6':'#99adb4'}" stroke-width="1.8" fill-rule="evenodd"><title>${esc(z.name)}</title></path>`).join('')}${dots}</svg>`;
  dialog(c.n+' together',`<div class="stack">
  <div class="friendTitle"><div><div class="eyebrow">Friend’s snapshot</div><h3>${esc(peer.n>=3?peer.style:peer.n+(peer.n===1?' place stamped':' places stamped'))}</h3></div><div><strong>${pct(peer.n,list.length)}</strong><small>${peer.n} of ${list.length}</small></div></div>
  <div class="peerMap">${map}</div>
- <div><b>${local.n?common+' in common · '+pct(common,union)+' overlap':'Start your own map'}</b><p class="small">${local.n?'You’ve marked '+local.n+' of the '+union+' places on your combined maps.':'Tap a place to find it. Choose Stamp it only if you’ve been there.'}${different?' Matching names on your friend’s map edition.':''}</p></div>
+ <div><b>${local.n?common+' in common · '+pct(common,union)+' overlap':'Start your own map'}</b><p class="small">${local.n?'You’ve marked '+local.n+' of the '+union+' places on your combined maps.':'Tap a place to find it. Choose “Stamp it” if you’ve been there.'}${different?' Matching names on your friend’s map edition.':''}</p></div>
  <div class="peerFilters">${names.map((n,i)=>`<button data-compare="${i}" aria-pressed="${i===active}"><i style="background:${colors[i]}"></i>${n} · ${groups[i].length}</button>`).join('')}</div>
  <div class="peerList">${rows.map(z=>`<button class="wideitem" data-farea="${z.i}"><i style="background:${colors[z.status]}"></i>${esc(z.name)}${icon('chevron')}</button>`).join('')||'<p class="meta">No places in this group yet.</p>'}</div>
  <button class="primary" id="myMap">${local.n?'Go to my map':'Start my map'}</button>
- <small>This snapshot includes marked areas only. Open the comparison again from Passport. Your friend’s map stays in this tab.</small>
+ <small>This snapshot includes marked areas only. Open the comparison again from Passport. This tab keeps your friend’s map separate.</small>
  <button class="textlink" id="release">Close comparison</button></div>`);
  $$('[data-compare]').forEach(b=>b.onclick=()=>friendPanel(+b.dataset.compare));
  const focus=i=>{
