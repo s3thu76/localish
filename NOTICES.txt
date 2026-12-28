@@ -1,3 +1,48 @@
+Roamstamps local guides
+------------------------
+The nine local guides are adapted from the Area Unlocked dataset.
+Their venue counts are estimates attributed to © OpenStreetMap contributors
+(December 2026), available under the Open Database License (ODbL).
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+The adapted OSM data are provided in data/guides.js under ODbL 1.0.
+The eighth element of each area record is the array of venue and park values.
+The values follow this order: shops, food, nightlife, culture, offices,
+everyday services, visitor amenities, park area. Label overrides, simplification,
+grouping and projection have been applied for display.
+
+Boundary descriptions provided with the guides
+
+New York City
+Pediacities neighbourhood map, with some large Manhattan areas split further.
+
+London
+drawn around each area's centre, inside the real borough lines.
+
+Singapore
+Urban Redevelopment Authority planning areas and subzones, some merged.
+
+Mumbai
+drawn around each area's centre, inside the real municipal ward lines.
+
+Chennai
+drawn around each area's centre, inside the city limits.
+
+San Francisco
+city planning neighbourhoods, with larger ones split further.
+
+Los Angeles
+Los Angeles Times Mapping L.A.
+
+Chicago
+City of Chicago neighbourhood boundaries.
+
+Durham
+DurhamHoods areas, extended to meet each other.
+
+Classic map sources and licensing are shown under Map sources on each map.
+Boundary data and fonts retain their respective licenses.
+
 MIT License
 
 Copyright (c) 2013-2021  Code for America

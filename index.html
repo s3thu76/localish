@@ -4,7 +4,7 @@
 <title>Roamstamps · Your neighborhood passport</title>
 <meta name="description" content="How much of your city have you seen? Stamp a neighborhood, discover your explorer style, and choose a place to try next.">
 <meta property="og:title" content="Roamstamps · How much of your city have you seen?">
-<meta property="og:description" content="Build a neighborhood passport. Stamp the places you know, see your patterns and discover a new part of the city.">
+<meta property="og:description" content="Stamp neighborhoods, compare your travel style with a friend, and plan your next day out.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Roamstamps">
 <meta property="og:url" content="https://s3thu76.github.io/roamstamps/">
 <meta property="og:image" content="https://s3thu76.github.io/roamstamps/neighborhoods.png">
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://s3thu76.github.io/roamstamps/">
 <meta name="theme-color" content="#fbfaf5"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23ea5336' x='2' y='2' width='36' height='36' rx='10'/%3E%3Cpath fill='white' d='m30 9-6 15-14 7 6-15z'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23ea5336'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
 <header>
@@ -30,6 +30,7 @@
 <div id="stage">
 <div id="world" aria-label="Interactive neighborhood map. You can also stamp any area from the list."></div>
 <div id="decor" aria-hidden="true"></div>
+<button id="layers" class="floating"><i data-i="layers"></i><span>Layers</span></button>
 <button id="geo" aria-label="Use my location" class="floating"><i data-i="locate"></i><span>Use my location</span></button>
 <div id="zoom" class="floating">
 <button id="plus" aria-label="Zoom in"><i data-i="plus"></i></button><button id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><button id="fit" aria-label="Fit entire map"><i data-i="fit"></i></button>
@@ -64,4 +65,8 @@
 <script src="./data/places-2.js"></script>
 <script src="./data/places-3.js"></script>
 <script src="./data/places-4.js"></script>
-<script src="./app.js"></script></body></html>
+<script src="./data/guides.js?v=2"></script>
+<script src="./analysis.js?v=2"></script>
+<script src="./journey.js?v=2"></script>
+<script src="./friends.js?v=2"></script>
+<script src="./app.js?v=2"></script></body></html>

@@ -6,19 +6,39 @@ How much of your city have you explored?
 
 ![An illustrated neighborhood passport with a map of New York](./neighborhoods.png)
 
-Select a city, stamp a neighborhood, and optionally add what brought you there. After three stamps, Insights shows your explorer style and suggests somewhere new. The Passport tab collects badges across cities and lets you share a scorecard.
+Choose a city or tap **Use my location**. Tap a shape or a place name to stamp it. A second tap lets you edit the optional reason or remove the stamp.
 
-## Maps and insights
+## What to try
 
-The built-in atlas contains 155 maps and 11,200 places. Depending on the city, a stamp may represent a neighborhood, borough, ward, or other district. Coverage measures the share of listed places stamped. Each place counts once.
+- **Layers** changes the map. Reveal lights up each new stamp. Area types colors places by their strongest theme where data is available.
+- **Insights** shows your explorer style after three stamps. Compare the mix of areas you’ve seen with the city, see what’s missing or compare two destinations. Reasons you enter count separately from area types.
+- **Plan a day** suggests up to three unstamped places near one another. Distances are measured in straight lines between approximate centers. You can open the stops in Google Maps to check directions.
+- **Passport** brings together your stamps and badges. Paste a friend’s personal map link to see your overlap and which places only one of you has seen.
+- **Share card** makes a portrait or square PNG. Highlighting stamped areas is optional. A city link opens the map without including your visits.
 
-Other cities can use online neighborhood pins, nearby localities, or manually added pins. Area themes are editorial descriptions available for selected cities. Your activity tags are recorded separately. The optional venue comparison samples named places near approximate area centers.
+## How the maps work
+
+There are 155 built-in city maps with 11,200 places in their classic editions. Depending on the city, a place may be a neighborhood, borough, ward or other district. Cities outside the atlas can use online pins, nearby localities or pins you add. The directory contains 34,043 location records. Boundaries, counts and map completeness vary.
+
+New York, Singapore, London, Mumbai, Chennai, San Francisco, Los Angeles, Chicago and Durham also have local guides. The guides have 1,204 places between them. Some have approximate borders, especially London, Mumbai, Chennai and Durham. They are for exploring. Use local sources to check official boundaries.
+
+If you already have stamps from the first version, that city keeps its classic map. Switch editions under **Layers**. Exact place names carry across editions. The passport keeps your other stamps on their original map. Changing maps never converts a single ward stamp into several neighborhood visits.
+
+### How to read your results
+
+Each stamp counts once. A guide assigns at most one theme to each place, based on how its mix of mapped venues differs from that city’s mix. Some labels are curated. The comparison uses classified places as its denominator. Classic maps may have multiple editorial tags per area.
+
+The visitor index averages the city percentile ranks of your rated places. Attractions and accommodation are compared with everyday services, with low counts smoothed toward the city average. The index is an estimate of the kinds of places on the map. Measuring visitor traffic or residency would require different data.
+
+The explorer score awards up to 65 points for coverage, 25 for regions reached and 10 for the first ten stamps. The coverage component uses the square root of the share stamped. Small maps use the available number of places.
 
 ## Privacy and backups
 
-Your stamps are saved in your browser. Location access is optional. Requests for additional maps use tiles near the city center. The optional venue comparison requests map tiles near selected areas, which can reveal those areas to the tile provider.
+Stamps live in this browser. **Export passport** and **Import passport** in Settings let you move your saved visits to a different browser or device. A downloaded HTML file and the website have separate storage. Keep backups private.
 
-Moving between domains, browsers or devices creates a separate passport. Use **Export passport** and **Import passport** in the menu to transfer your stamps.
+A personal map link is optional. Anyone with it can decode the selected areas in the chosen built-in map edition. It is a fixed snapshot and cannot be revoked. The selection is in the URL fragment. It excludes dates, reasons, custom pins and GPS coordinates. A comparison does not add anyone’s stamps to your passport. Future data updates should preserve v2 area order or use a new snapshot format.
+
+Location access is optional. City lookup uses your device. Loading additional maps requests tiles near a city center. Optional venue checks request map tiles near your selected areas. Opening directions sends the chosen stops to Google Maps.
 
 ## Running the project
 
