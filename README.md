@@ -1,10 +1,10 @@
-# Roamstamps
+# Localish
 
-How much of your city have you explored?
+How local are you, really?
 
-[Open Roamstamps](https://s3thu76.github.io/roamstamps/) · [New York](https://s3thu76.github.io/roamstamps/?city=nyc) · [Singapore](https://s3thu76.github.io/roamstamps/?city=sg)
+[Open Localish](https://s3thu76.github.io/roamstamps/) · [New York](https://s3thu76.github.io/roamstamps/?city=nyc) · [Singapore](https://s3thu76.github.io/roamstamps/?city=sg)
 
-![An illustrated neighborhood passport with a map of New York](./neighborhoods.png)
+![An illustrated Localish passport with a map of New York](./neighborhoods.png)
 
 Choose a city or tap **Use my location**. Tap a shape or a place name to stamp it. A second tap lets you edit the optional reason or remove the stamp.
 

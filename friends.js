@@ -32,13 +32,13 @@ function parseMap(url){
  }catch{return null}
 }
 function openFriendForm(){
- dialog('Compare with a friend',`<div class="stack"><p>Ask a friend to choose Share card, then Share my map. Paste their Roamstamps map link here.</p>
+ dialog('Compare with a friend',`<div class="stack"><p>Ask a friend to choose Share card, then Share my map. Paste their Localish map link here.</p>
  <input id="otherMap" type="url" maxlength="4000" aria-label="Friend’s map link" autocomplete="off" spellcheck="false" placeholder="Paste map link">
  <button class="primary" id="compareNow">Compare maps</button><small id="otherError" role="status">Only stamped areas are compared. Your passport stays separate.</small>
  ${friendMap?'<button class="secondary" data-task="friends">View open comparison</button>':''}</div>`);
  $('#compareNow').onclick=()=>{
    const snapshot=parseMap($('#otherMap').value);
-   if(!snapshot){$('#otherError').textContent='That link has no readable Roamstamps snapshot. Ask for a personal map link instead of a city link.';return}
+   if(!snapshot){$('#otherError').textContent='That link has no readable Localish snapshot. Ask for a personal map link instead of a city link.';return}
    friendMap=snapshot;counts();friendPanel()
  };
  $('#otherMap').onkeydown=e=>{if(e.key==='Enter')$('#compareNow').click()};bindTasks()
@@ -97,7 +97,7 @@ function copyURL(url,btn,note,input){
 function linkDialog(personal=false){
  const url=personal?mapAddress():cityAddress(),can=!!mapAddress();
  dialog(personal?'Share my map':'Invite a friend',`<div class="stack">
- ${personal?`<div class="meta">Anyone with this link can see the ${mapCount(key)} stamped places on your ${esc(city.n)} map and compare them with their own. The link excludes visit reasons, dates, saved pins and GPS coordinates.</div><p class="small">This is a snapshot. Future edits stay on your device. A link that has already been shared cannot be revoked.</p>`:`<p>${city.mode?'Send a link to Roamstamps. Custom pin maps stay on this device.':'Share a link to '+esc(city.n)+' without sharing your visits.'}</p>`}
+ ${personal?`<div class="meta">Anyone with this link can see the ${mapCount(key)} stamped places on your ${esc(city.n)} map and compare them with their own. The link excludes visit reasons, dates, saved pins and GPS coordinates.</div><p class="small">This is a snapshot. Future edits stay on your device. A link that has already been shared cannot be revoked.</p>`:`<p>${city.mode?'Send a link to Localish. Custom pin maps stay on this device.':'Share a link to '+esc(city.n)+' without sharing your visits.'}</p>`}
  <button class="primary" id="copyURL">${icon('copy')}${personal?'Copy personal map link':city.mode?'Copy app link':'Copy city link'}</button>
  <input type="text" readonly id="publicURL" aria-label="Link to share" hidden><small id="copyStatus" role="status"></small>
  ${personal?'<button class="secondary" id="safeURL">Share without my stamps</button>':can?'<button class="secondary" id="makeURL">Share my map</button>':''}

@@ -1,4 +1,4 @@
-Roamstamps local guides
+Localish local guides
 ------------------------
 The nine local guides are adapted from the Area Unlocked dataset.
 Their venue counts are estimates attributed to © OpenStreetMap contributors

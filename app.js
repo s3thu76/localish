@@ -88,7 +88,8 @@ function where(c){return [c.st,c.c==='SG'?'Singapore':nation(c.c)].filter(Boolea
 
 
 const BASE=['https:','http:'].includes(location.protocol) ? new URL('./',location.href).href : 'https://s3thu76.github.io/roamstamps/';
-const PUBLIC_LABEL=BASE ? new URL(BASE).host + new URL(BASE).pathname.replace(/\/$/,'') : 'Roamstamps';
+const TAGLINE='How local are you, really?';
+// Keep the original storage and backup identifiers so older passports still work.
 const STORAGE='roamstamps.passport.v1',built=Object.keys(atlas), mobile=()=>matchMedia('(max-width:820px)').matches;
 let key='nyc',city,areas=[],page='map',focused=null,region=-1,filter='all',state={last:'nyc',cities:{},maps:{}},localOK=true,timer=null,loadEpoch=0;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -716,7 +717,7 @@ function makeCard(a,showPlaces){
   ctx.font='800 '+f+'px '+(display?'Fraunces, Georgia':'DM, sans-serif');ctx.fillStyle=c;ctx.textAlign=align;ctx.fillText(s,x,y,max)
  };
  rect(0,0,1200,1200,cream);ctx.save();ctx.transform(1,0,-.65,1,0,0);for(let i=0;i<1260;i+=72){rect(i,0,24,21,red);rect(i+36,0,24,21,ink)}ctx.restore();
- print('Roamstamps',62,94,52,ink,640,true);print('MY CITY PASSPORT',1138,87,28,red,460,false,'right');
+ print('Localish',62,94,57,ink,640,true);print('MY CITY PASSPORT',1138,87,28,red,460,false,'right');
  rect(0,134,1200,610,'#d0eaf3');
  for(let i=0;i<1200;i+=72)rect(i,134,2,610,'#ffffff77');
  for(let i=150;i<744;i+=72)rect(0,i,1200,2,'#ffffff77');
@@ -738,7 +739,7 @@ function makeCard(a,showPlaces){
  rect(65,953,1070,14,'#e5e6de');rect(65,953,areas.length?1070*a.n/areas.length:0,14,red);
  print(a.n>=3?a.style:'Every stamp tells a story.',62,1050,55,ink,1040,true);
  print(a.touched+' '+(key==='nyc'?'borough':'region')+(a.touched===1?'':'s')+' reached  •  '+a.badges.filter(b=>b[3]).length+' of 6 badges',62,1110,32);
- print(PUBLIC_LABEL,62,1164,24,red,650);
+ print(TAGLINE,62,1164,24,red,650);
  print(city.guide?'© OpenStreetMap · '+city.t[0]:city.mode==='osm'?'OpenFreeMap © OpenMapTiles © OpenStreetMap':city.mode?'GeoNames':(city.t?.[0]||''),1138,1164,18,ink,430,false,'right');
  return cn
 }
@@ -757,7 +758,7 @@ function portrait(a,marked){
  };
  box(0,0,1080,1350,paper);cx.save();cx.transform(1,0,-.7,1,0,0);
  for(let j=0;j<1140;j+=75){box(j,0,26,20,red);box(j+38,0,26,20,navy)}cx.restore();
- words('Roamstamps',52,91,50,610,navy,true);
+ words('Localish',52,91,55,610,navy,true);
  words('MY CITY PASSPORT',1028,85,25,345,red,false,'right');
  box(0,126,1080,576,sea);
  for(let i=0;i<=1080;i+=55)box(i,126,1.5,576,'#ffffff90');
@@ -792,7 +793,7 @@ function portrait(a,marked){
  const stats=[fact,line2,'Explorer score    '+a.score+' / 100'];
  stats.forEach((s,i)=>{let y=1070+i*66;circle(68,y-11,10,[red,teal,navy][i]);words(s,100,y,35,923,navy,false,'left',700)});
  box(53,1255,974,2,'#d8dcd7');
- words(PUBLIC_LABEL,54,1312,27,493,red);
+ words(TAGLINE,54,1312,27,493,red);
  const credit=city.guide?'© OpenStreetMap contributors · '+city.t[0]:city.mode==='osm'?'© OpenStreetMap · OpenMapTiles · OpenFreeMap':city.mode?'GeoNames':city.t[0];
  words(credit,1026,1308,18,456,ink,false,'right',600);
  return canvas
@@ -816,7 +817,7 @@ function shareCard(){
    $('#portrait').setAttribute('aria-pressed',format==='portrait');
    $('#square').setAttribute('aria-pressed',format==='square');
    image=format==='portrait'?portrait(a,marked):makeCard(a,marked);
-   const snap=image,name='Roamstamps-'+abbr(key,city)+'-'+format+'.png';
+   const snap=image,name='Localish-'+abbr(key,city)+'-'+format+'.png';
    preview.src=image.toDataURL('image/png');
    $('#download').download=name;$('#download').href=preview.src;
    $('#nativeShare').hidden=true;
@@ -871,7 +872,7 @@ function settings(){
  <div><button class="wideitem" data-task="edition">${icon('layers')}Map layers & editions</button><button class="wideitem" data-task="cities">${icon('globe')}Compare cities</button><button class="wideitem" data-task="connect">${icon('map')}Compare with a friend</button><button class="wideitem" data-task="plan">${icon('compass')}Plan a day</button>${[['how','help','How it works'],['pickCity','globe','Change city'],['export','dl','Export passport'],['restore','share','Import passport'],['info','map','Map sources & privacy'],['clear','reset','Clear stamps in '+city.n]].map(([id,ic,t])=>`<button class="wideitem ${id==='clear'?'danger':''}" id="${id}">${icon(ic)}${esc(t)}</button>`).join('')}</div>
  <small>The backup includes place names, saved pins, stamp dates and your optional reasons. Keep it private.</small></div>`);
  bindTasks();$('#how').onclick=help;$('#pickCity').onclick=()=>searchCity();$('#info').onclick=credits;
- $('#export').onclick=()=>download(new Blob([JSON.stringify({app:'roamstamps',version:1,data:state})],{type:'application/json'}),'Roamstamps-passport.json');
+ $('#export').onclick=()=>download(new Blob([JSON.stringify({app:'roamstamps',version:1,data:state})],{type:'application/json'}),'Localish-passport.json');
  $('#restore').onclick=()=>$('#import').click();
  $('#clear').disabled=!counted();
  $('#clear').onclick=()=>{
@@ -917,7 +918,7 @@ $('#import').onchange=async e=>{
  const {maps,newCities,n,editions}=mergeBackup(JSON.parse(await file.text()));
  dialog('Import stamps',`<div class="stack"><p>${n?'Add '+n+' new stamps to your passport? Your existing stamps and reasons will be kept.':'No new stamps to add from this file.'}</p><button class="primary" id="apply">${n?'Import stamps':'Done'}</button><button class="textlink" id="abort">Cancel</button></div>`);
  $('#abort').onclick=closeDialog;$('#apply').onclick=()=>{if(!n){closeDialog();return}Object.assign(state.maps,maps);Object.assign(atlas,maps);Object.assign(state.cities,newCities);Object.assign(state.editions,editions);setEditions();pick(key);navigate('passport')}
- }catch{dialog('Couldn’t import file','<p>Choose a Roamstamps passport backup in JSON format. Your stamps have not changed.</p>')}
+ }catch{dialog('Couldn’t import file','<p>Choose a passport backup in JSON format. Your stamps have not changed.</p>')}
 }
 
 
