@@ -87,7 +87,7 @@ function nation(c){try{return country?.of(c)||c}catch{return c}}
 function where(c){return [c.st,c.c==='SG'?'Singapore':nation(c.c)].filter(Boolean).join(', ')}
 
 
-const BASE=['https:','http:'].includes(location.protocol) ? new URL('./',location.href).href : 'https://s3thu76.github.io/roamstamps/';
+const BASE=['https:','http:'].includes(location.protocol) ? new URL('./',location.href).href : 'https://s3thu76.github.io/localish/';
 const TAGLINE='How local are you, really?';
 // Keep the original storage and backup identifiers so older passports still work.
 const STORAGE='roamstamps.passport.v1',built=Object.keys(atlas), mobile=()=>matchMedia('(max-width:820px)').matches;

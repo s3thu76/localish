@@ -1,6 +1,6 @@
 // A snapshot contains only an edition and a compact set of built-in area indices.
 // This version freezes the row order. Do not reuse v2 for a reordered catalog.
-const defaultAddress='https://s3thu76.github.io/roamstamps/';
+const defaultAddress='https://s3thu76.github.io/localish/';
 const siteBase=()=>BASE||defaultAddress;
 function cityAddress(id=key,c=city){
  if(!built.includes(id))return siteBase();

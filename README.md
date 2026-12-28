@@ -2,7 +2,7 @@
 
 How local are you, really?
 
-[Open Localish](https://s3thu76.github.io/roamstamps/) · [New York](https://s3thu76.github.io/roamstamps/?city=nyc) · [Singapore](https://s3thu76.github.io/roamstamps/?city=sg)
+[Open Localish](https://s3thu76.github.io/localish/) · [New York](https://s3thu76.github.io/localish/?city=nyc) · [Singapore](https://s3thu76.github.io/localish/?city=sg)
 
 ![An illustrated Localish passport with a map of New York](./neighborhoods.png)
 
